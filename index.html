@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+    <div class="card">
+        <h3>Delivery Pricing</h3>
+
+        <input type="number" id="orderTotal" placeholder="Total"><br><br>
+        <label><input type="checkbox" id="isPremium"> Premium</label><br>
+
+        <button onclick="calcular()">Calcular</button>
+        <p id="res"></p>
+    </div>
+
+    <script>
+        function calcular() {
+            let orderTotal = document.getElementById("orderTotal").value;
+            let isPremium = document.getElementById("isPremium").checked;
+
+            let shippingCost = (isPremium || orderTotal > 20) ? 0 : 2;
+
+            document.getElementById("res").innerText = "Envío: $" + shippingCost;
+        }
+    </script>
+
+    <script src="js/index.js"></script>
+</body>
+
+</html>
